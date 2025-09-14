@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Camper Control</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <!-- QtWebChannel -->
+    <script src="../bridge.js"></script>
+
+    <style>
+        main {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+        }
+
+        .left-crtl {
+            width: 60%;
+            float: left;
+            padding: 10px;
+            display: grid;
+            grid-template-columns: repeat(1, minmax(100px, 500px));
+            gap: 0.75rem;
+            overflow-y: scroll;
+            overflow-x: hidden;
+            height: 85vh;
+        }
+
+        /* Scrollbar styles */
+        .left-crtl::-webkit-scrollbar {
+            width: 8px;
+        }
+        .left-crtl::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .left-crtl::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        .left-crtl::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        .light-crtl {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px;
+            background-color: #f9f9f942;
+            gap: 2rem;
+            height: fit-content;
+        }
+
+        .btn-light {
+            background-color: #734E37;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .btn-light:hover {
+            background-color: #61371e;
+        }
+
+        .right-crtl {
+            width: 36%;
+            height: 85vh;
+            position: absolute;
+            bottom: 1px;
+            right: 0;
+            z-index: 1;
+            padding: 10px;
+            background-color: #f5f5f542;
+            border-left: #f5f5f56c solid 2px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body>
+    <noscript>
+        <h1>This App requires JavaScript to run</h1>
+    </noscript>
+    
+    <header>
+        <h2>Licht Steuerung</h2>
+        <button onclick="window.location.href='../index.html'">&larr;</button>
+    </header>
+
+    <main>
+        <div class="left-crtl">
+            <div class="light-crtl">
+                <h1>Küche</h1>
+                <div style="display:flex; flex-direction:row;">
+                    <div style="margin: 2rem;">
+                        <p>Status: <span id="light-stat-kitchen">Ein</span></p>
+                        <button class="btn-light" onclick="window.bridge.toggleLight('kitchen')">Ein/Aus</button>
+                    </div>
+                    <div style="margin: 2rem;">
+                        <p>Farbe:</p>
+                        <select name="kitchen-light-color" id="kitchen-light-color-select">
+                            <option value="255 0 255">Lila</option>
+                            <option value="255 30 0">Orange</option>
+                            <option value="255 255 255" selected>Weiß</option>
+                            <option value="0 255 0">Grün</option>
+                            <option value="255 0 0">Rot</option>
+                            <option value="255 255 0">Gelb</option>
+                            <option value="0 0 255">Blau</option>
+                        </select>
+                        <br>
+                        <p>Helligkeit:</p>
+                        <select name="kitchen-light-brightness" id="kitchen-light-brightness-select">
+                            <option value="255">100%</option>
+                            <option value="216" selected>85%</option>
+                            <option value="191">75%</option>
+                            <option value="153">60%</option>
+                            <option value="127">50%</option>
+                            <option value="64">25%</option>
+                            <option value="25">10%</option>
+                            <option value="0">0%</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Living Area Light Control -->
+             <div class="light-crtl">
+                <h1>Wohnbereich</h1>
+                <div style="display:flex; flex-direction:row;">
+                    <div style="margin: 2rem;">
+                        <p>Status: <span id="light-stat-livingarea">Ein</span></p>
+                        <button class="btn-light" onclick="window.bridge.toggleLight('livingarea')">Ein/Aus</button>
+                    </div>
+                    <div style="margin: 2rem;">
+                        <p>Farbe:</p>
+                        <select name="livingarea-light-color" id="livingarea-light-color-select">
+                            <option value="255 0 255">Lila</option>
+                            <option value="255 30 0" selected>Orange</option>
+                            <option value="255 255 255">Weiß</option>
+                            <option value="0 255 0">Grün</option>
+                            <option value="255 0 0">Rot</option>
+                            <option value="255 255 0">Gelb</option>
+                            <option value="0 0 255">Blau</option>
+                        </select>
+                        <br>
+                        <p>Helligkeit:</p>
+                        <select name="livingarea-light-brightness" id="livingarea-light-brightness-select">
+                            <option value="255">100%</option>
+                            <option value="216">85%</option>
+                            <option value="191" selected>75%</option>
+                            <option value="153">60%</option>
+                            <option value="127">50%</option>
+                            <option value="64">25%</option>
+                            <option value="25">10%</option>
+                            <option value="0">0%</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Outside Light Control -->
+             <div class="light-crtl">
+                <h1>Außenlicht</h1>
+                <div style="display:flex; flex-direction:row;">
+                    <div style="margin: 2rem;">
+                        <p>Status: <span id="light-stat-outside">Aus</span></p>
+                        <button class="btn-light" onclick="window.bridge.toggleLight('outside')">Ein/Aus</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-crtl">
+            <label for="all-lights">Alle Lichter: </label>
+            <button id="all-light" class="btn-light" onclick="window.bridge.toggleLight('all')">Ein/Aus</button>
+        </div>
+    </main>
+
+    <script type="module">
+        setInterval(async () => {
+            const stats = await window.bridge.lights.getStats();
+            document.getElementById('light-stat-kitchen').innerText = stats.kitchen ? 'Ein' : 'Aus';
+            document.getElementById('kitchen-light-color').style.backgroundColor = stats.kitchen ? stats.kitchencolor : '#000000';
+
+            document.getElementById('light-stat-livingarea').innerText = stats.livingarea ? 'Ein' : 'Aus';
+            document.getElementById('livingarea-light-color').style.backgroundColor = stats.livingarea ? stats.livingareacolor : '#000000';
+
+            document.getElementById('light-stat-outside').innerText = stats.outside ? 'Ein' : 'Aus';
+        }, 1000);
+    </script>
+</body>
+
+</html>
