@@ -15,17 +15,25 @@
     <noscript>
         <h1>This App requires JavaScript to run</h1>
     </noscript>
-    
+
     <header>
         <h2>Smart Camper Steuerung</h2>
         <button onclick="window.bridge.closeApp()">X</button>
     </header>
 
     <main>
-        <div class="nav">
-            <button class="btn-nav" onclick="window.location.href='./licht/index.html'">Lichter</button>
-            
-            <button class="btn-nav" onclick="window.location.href='./einstellungen/index.html'">Einstellungen</button>
+        <div class="group-left">
+            <div class="lights panel">
+                <h2>Lichter 💡</h2>
+            </div>
+        </div>
+        <div class="group-right">
+            <div class="weather panel">
+                <h2>Wetter 🌦️</h2>
+            </div>
+            <div class="energy panel">
+                <h2>Energie ⚡️</h2>
+            </div>
         </div>
     </main>
 </body>

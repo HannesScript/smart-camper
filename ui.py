@@ -4,25 +4,26 @@ This file provides the main entry point for the Smart Camper UI application.
 All widget code has been organized into separate modules for better maintainability.
 """
 
-try:
-    from PyQt6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QWidget
-    from PyQt6.QtWebEngineWidgets import QWebEngineView, QWebEnginePage
-    from PyQt6.QtWebEngineCore import QWebEngineUrlRequestInterceptor
-    from PyQt6.QtCore import QUrl
-    from PyQt6.QtGui import QKeySequence
-    from PyQt6.QtWidgets import QShortcut
-except ImportError:
-    from PyQt5.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QWidget
-    from PyQt5.QtWebEngineWidgets import QWebEngineView, QWebEnginePage
-    from PyQt5.QtWebEngineCore import QWebEngineUrlRequestInterceptor
-    from PyQt5.QtCore import QUrl
-    from PyQt5.QtGui import QKeySequence
-    from PyQt5.QtWidgets import QShortcut
+from PyQt6.QtWidgets import QApplication, QMainWindow, QVBoxLayout, QWidget
+from PyQt6.QtWebEngineWidgets import QWebEngineView
+from PyQt6.QtWebEngineCore import QWebEngineUrlRequestInterceptor, QWebEnginePage
+from PyQt6.QtCore import QUrl, QFileSystemWatcher
+from PyQt6.QtGui import QKeySequence
 import sys
 import os
-from PyQt6.QtCore import QFileSystemWatcher
 
-from ui.web_bridge import WebBridge  # Import the WebBridge class
+# Add project root and current directory to Python path for imports
+current_dir = os.path.dirname(os.path.abspath(__file__))
+project_root = os.path.dirname(current_dir)
+if project_root not in sys.path:
+    sys.path.insert(0, project_root)
+if current_dir not in sys.path:
+    sys.path.insert(0, current_dir)
+
+try:
+    from ui.web_bridge import WebBridge
+except ModuleNotFoundError:
+    from web_bridge import WebBridge
 
 class RequestInterceptor(QWebEngineUrlRequestInterceptor):
     def __init__(self, html_path):
@@ -35,11 +36,6 @@ class RequestInterceptor(QWebEngineUrlRequestInterceptor):
             path = url.toLocalFile()
             if not os.path.exists(path):
                 info.redirect(QUrl.fromLocalFile(self.html_path))
-
-# Add the current directory to Python path for imports
-current_dir = os.path.dirname(os.path.abspath(__file__))
-if current_dir not in sys.path:
-    sys.path.insert(0, current_dir)
 
 class SmartCamperMainWindow(QMainWindow):
     """Main window for the Smart Camper UI application"""
@@ -93,8 +89,8 @@ def run_ui():
     window.resize(1024, 600)  # Set initial size (adjust as needed)
     
     # Add fullscreen toggle with F11
-    shortcut = QShortcut(QKeySequence("F11"), window)
-    shortcut.activated.connect(lambda: window.showFullScreen() if not window.isFullScreen() else window.showNormal())
+    #shortcut = QShortcut(QKeySequence("F11"), window)
+    #shortcut.activated.connect(lambda: window.showFullScreen() if not window.isFullScreen() else window.showNormal())
     
     # Start the web bridge for API communication
     bridge = WebBridge()
@@ -107,3 +103,6 @@ def run_ui():
         
     # Start event loop
     sys.exit(app.exec())
+
+if __name__ == "__main__":
+    run_ui()

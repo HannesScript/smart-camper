@@ -2,7 +2,7 @@ from flask import Flask, jsonify
 from flask_cors import CORS
 import os
 import threading
-from global_vars import lights_kitchen,lights_livingarea,lights_outside
+import global_vars as gv
 
 class WebBridge():
     def __init__(self):
@@ -37,20 +37,20 @@ class WebBridge():
         def control_lights(light_id):
             """Control the specified light."""
             if light_id == 'ceiling':
-                lights_ceiling = not lights_ceiling
-                return jsonify({"status": "success", "light": "ceiling", "state": lights_ceiling})
+                gv.lights_ceiling = not gv.lights_ceiling
+                return jsonify({"status": "success", "light": "ceiling", "state": gv.lights_ceiling})
             elif light_id == 'floor':
-                lights_floor = not lights_floor
-                return jsonify({"status": "success", "light": "floor", "state": lights_floor})
+                gv.lights_floor = not gv.lights_floor
+                return jsonify({"status": "success", "light": "floor", "state": gv.lights_floor})
             elif light_id == 'kitchen':
-                lights_kitchen = not lights_kitchen
-                return jsonify({"status": "success", "light": "kitchen", "state": lights_kitchen})
+                gv.lights_kitchen = not gv.lights_kitchen
+                return jsonify({"status": "success", "light": "kitchen", "state": gv.lights_kitchen})
             elif light_id == 'livingarea':
-                lights_livingarea = not lights_livingarea
-                return jsonify({"status": "success", "light": "livingarea", "state": lights_livingarea})
+                gv.lights_livingarea = not gv.lights_livingarea
+                return jsonify({"status": "success", "light": "livingarea", "state": gv.lights_livingarea})
             elif light_id == 'outside':
-                lights_outside = not lights_outside
-                return jsonify({"status": "success", "light": "outside", "state": lights_outside})
+                gv.lights_outside = not gv.lights_outside
+                return jsonify({"status": "success", "light": "outside", "state": gv.lights_outside})
             else:
                 return jsonify({"error": "Invalid light ID"}), 400
         self.control_lights = control_lights
@@ -59,8 +59,10 @@ class WebBridge():
         def get_lights_status():
             """Get the status of all lights."""
             return jsonify({
-                "kitchen": lights_kitchen,
-                "livingarea": lights_livingarea,
-                "outside": lights_outside
+                "ceiling": gv.lights_ceiling,
+                "floor": gv.lights_floor,
+                "kitchen": gv.lights_kitchen,
+                "livingarea": gv.lights_livingarea,
+                "outside": gv.lights_outside
             })
         self.get_lights_status = get_lights_status
